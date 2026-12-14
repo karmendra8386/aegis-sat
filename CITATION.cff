@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0000-3461-9889"
 version: 0.0.1
 date-released: 2026-10-17
+doi: 10.5281/zenodo.23425891
 repository-code: "https://github.com/karmendra8386/aegis-sat"
 url: "https://github.com/karmendra8386/aegis-sat"
 license: MIT
