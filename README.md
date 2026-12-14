@@ -1,8 +1,44 @@
 # AEGIS-Sat
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23425891-blue)](https://doi.org/10.5281/zenodo.23425891)
+
 **Autonomous Execution with Guardrails and Interlocks for Satellites**
 
-A policy-gated AI agent framework for safe onboard fault response.
+A policy-gated AI agent framework for safe onboard fault response: an AI agent
+*proposes* fault-recovery actions, and a deterministic policy gate decides
+what may actually happen.
+
+**Who it's for:** satellite operators and researchers prototyping safe
+onboard fault response in simulation — especially anyone who needs an
+operator-owned, auditable check between an AI agent's proposal and any action
+reaching the spacecraft.
+
+**Proof (smoke demo, not paper results):** running `examples/demo_run.py`
+across the 6 fault-injection scenarios in `scenarios/` gives 0 unsafe
+executions for the guarded agent vs 2 for the unguarded agent, with the audit
+ledger verifying on every scenario. The pytest suite (21 tests) covers the
+simulator, policy gate, and ledger.
+
+## Quickstart
+
+```bash
+PYTHONPATH=src .venv/bin/python examples/demo_run.py
+```
+
+(One-time setup first: `python3 -m venv .venv && .venv/bin/pip install pytest pyyaml` — see Quick start below for the full run.)
+
+## Links
+
+- Preprint (Zenodo): [doi.org/10.5281/zenodo.23425891](https://doi.org/10.5281/zenodo.23425891)
+- Citation metadata: [`CITATION.cff`](CITATION.cff)
+- Gate policy (operator-owned): [`policies/fault_response.yaml`](policies/fault_response.yaml)
+- Scenarios: [`scenarios/scenarios.yaml`](scenarios/scenarios.yaml)
+- Evaluation summary: [`results/eval_summary.md`](results/eval_summary.md)
+- Positioning vs related work: [`similar-work-and-differentiation.md`](similar-work-and-differentiation.md)
+- License: [MIT](LICENSE)
+
+## How it works
 
 An AI agent *proposes* fault-recovery actions. A deterministic policy gate —
 readable YAML, written and signed by operators — decides what may actually
@@ -29,6 +65,9 @@ python3 -m venv .venv && .venv/bin/pip install pytest pyyaml
 PYTHONPATH=src .venv/bin/python -m pytest tests/ -q
 PYTHONPATH=src .venv/bin/python examples/demo_run.py
 ```
+
+The only runtime dependency is `pyyaml` (see `pyproject.toml`); `pytest` is
+used for the test suite.
 
 ## Paper
 Karmendra Pandey, “Guarded Autonomy for Satellites: A Policy-Gated AI Agent
